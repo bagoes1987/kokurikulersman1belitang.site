@@ -1748,7 +1748,7 @@
 
     const logoSumselUrl = new URL('../aset/logo-sumsel.png', window.location.href).href;
     const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
-    const ttdCapKepsekUrl = new URL('../aset/ttd-cap-kepsek.png', window.location.href).href;
+    const ttdKepsekUrl = new URL('../aset/ttd-kepsek.png', window.location.href).href;
     const printDateFull = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     const printDateShort = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -1821,8 +1821,8 @@
           <div class="ttd-container">
             <div class="ttd-box">
               <p style="margin: 0;">Belitang, ${printDateShort}<br>Kepala SMA Negeri 1 Belitang,</p>
-              <div style="height: 82px; position: relative; margin: 2px 0;">
-                <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 96px; width: auto; object-fit: contain; position: absolute; left: -72px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
+              <div style="height: 76px; position: relative; margin: 4px 0;">
+                <img src="${ttdKepsekUrl}" alt="TTD Kepala Sekolah" style="height: 76px; width: auto; object-fit: contain; display: block; pointer-events: none;" onerror="this.style.display='none'">
               </div>
               <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
               <p style="margin: 2px 0 0 0;">Pembina</p>
