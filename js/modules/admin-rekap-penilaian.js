@@ -1729,6 +1729,9 @@
       </tr>
     `).join('');
 
+    const logoSumselUrl = new URL('../aset/logo-sumsel.png', window.location.href).href;
+    const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
+
     const printContent = `
       <!DOCTYPE html>
       <html lang="id">
@@ -1737,14 +1740,16 @@
         <title>Rekapitulasi Nilai Rapor Kokurikuler 2026 - ${titleFilter}</title>
         <style>
           @page { size: A4 landscape; margin: 12mm 15mm; }
-          body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; margin: 0; padding: 0; }
-          .kop-surat { display: flex; align-items: center; border-bottom: 3px double #000; padding-bottom: 8px; margin-bottom: 12px; }
-          .kop-logo { width: 65px; height: 65px; object-fit: contain; margin-right: 15px; }
-          .kop-text { flex: 1; text-align: center; }
-          .kop-text h3 { margin: 0; font-size: 12px; font-weight: bold; letter-spacing: 0.5px; }
-          .kop-text h2 { margin: 2px 0; font-size: 15px; font-weight: 900; letter-spacing: 1px; }
-          .kop-text h1 { margin: 2px 0; font-size: 17px; font-weight: 900; color: #0875D1; }
-          .kop-text p { margin: 0; font-size: 10px; color: #475569; }
+          body { font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000; margin: 0; padding: 0; }
+          .kop-wrapper { margin-bottom: 12px; }
+          .kop-surat { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 6px; }
+          .kop-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+          .kop-text { flex: 1; text-align: center; line-height: 1.25; }
+          .kop-text .kop-l1 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; }
+          .kop-text .kop-l2 { margin: 1px 0 0 0; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; }
+          .kop-text .kop-l3 { margin: 2px 0 3px 0; font-size: 18px; font-weight: 900; letter-spacing: 0.6px; }
+          .kop-text p { margin: 1px 0; font-size: 10.5px; color: #000; }
+          .kop-line { border-top: 1px solid #000; border-bottom: 3px solid #000; height: 2px; margin-top: 2px; }
           .table-rekap { width: 100%; border-collapse: collapse; margin-top: 10px; }
           .table-rekap th { background-color: #f1f5f9; border: 1px solid #94a3b8; padding: 6px 4px; font-size: 11px; font-weight: bold; text-align: center; }
           .table-rekap td { border: 1px solid #cbd5e1; }
@@ -1753,15 +1758,20 @@
         </style>
       </head>
       <body>
-        <div class="kop-surat">
-          <img src="../aset/logo.png" class="kop-logo" onerror="this.style.display='none'">
-          <div class="kop-text">
-            <h3>PEMERINTAH PROVINSI SUMATERA SELATAN</h3>
-            <h3>DINAS PENDIDIKAN</h3>
-            <h2>SMA NEGERI 1 BELITANG</h2>
-            <p>Jalan Kolonel Dani Effendi, Gumawang, Kec. Belitang, Kab. OKU Timur, Sumatera Selatan 32182</p>
-            <p>Laman: kokurikulersman1belitang.site | Surel: sman1belitang@gmail.com</p>
+        <div class="kop-wrapper">
+          <div class="kop-surat">
+            <img src="${logoSumselUrl}" class="kop-logo" alt="Logo Provinsi Sumatera Selatan" onerror="this.style.visibility='hidden'">
+            <div class="kop-text">
+              <div class="kop-l1">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
+              <div class="kop-l2">DINAS PENDIDIKAN</div>
+              <div class="kop-l3">SMA NEGERI 1 BELITANG</div>
+              <p>Jalan M.P. Bangsa Raja No.1001 Gumawang Kec.Belitang Kab. OKU Timur Sumatera Selatan</p>
+              <p>NPSN : 10603301 &nbsp;&nbsp; Telepon 0735 450106 &nbsp;&nbsp; Faximili 0735 450106 &nbsp;&nbsp; Kode Pos .32382</p>
+              <p>Laman : www.sman1belitang.sch.id &nbsp;&nbsp;&nbsp; Pos &ndash; el : sman1belitang@gmail.com</p>
+            </div>
+            <img src="${logoSmansabelUrl}" class="kop-logo" alt="Logo SMA Negeri 1 Belitang" onerror="this.style.visibility='hidden'">
           </div>
+          <div class="kop-line"></div>
         </div>
 
         <div style="text-align: center; margin-bottom: 12px;">

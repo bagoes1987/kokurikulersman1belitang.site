@@ -2335,13 +2335,23 @@
 
   // Helper template Kop Resmi SMAN 1 Belitang
   function getPrintKopHeaderHtml() {
+    const logoSumselUrl = new URL('../aset/logo-sumsel.png', window.location.href).href;
+    const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
     return `
-      <div style="border-bottom: 3px double #000; padding-bottom: 6px; margin-bottom: 12px; text-align: center; line-height: 1.25;">
-        <div style="font-size: 13pt; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
-        <div style="font-size: 12pt; font-weight: bold; text-transform: uppercase;">DINAS PENDIDIKAN</div>
-        <div style="font-size: 16pt; font-weight: 900; text-transform: uppercase; margin: 2px 0;">SMA NEGERI 1 BELITANG</div>
-        <div style="font-size: 8.5pt; color: #1e293b;">Jl. Siliwangi No. 01, Gumawang, Kec. Belitang, Kab. OKU Timur, Sumatera Selatan 32382</div>
-        <div style="font-size: 8.5pt; color: #1e293b;">NPSN: 10606456 | Akreditasi: A | Laman: kokurikulersman1belitang.site</div>
+      <div style="margin-bottom: 12px; font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px;">
+          <img src="${logoSumselUrl}" alt="Logo Provinsi Sumatera Selatan" style="width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;" onerror="this.style.visibility='hidden'">
+          <div style="flex: 1; text-align: center; line-height: 1.25;">
+            <div style="font-size: 13pt; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px;">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
+            <div style="font-size: 13pt; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px;">DINAS PENDIDIKAN</div>
+            <div style="font-size: 16pt; font-weight: 900; text-transform: uppercase; margin: 2px 0 3px 0; letter-spacing: 0.5px;">SMA NEGERI 1 BELITANG</div>
+            <div style="font-size: 9pt; color: #000;">Jalan M.P. Bangsa Raja No.1001 Gumawang Kec.Belitang Kab. OKU Timur Sumatera Selatan</div>
+            <div style="font-size: 9pt; color: #000;">NPSN : 10603301 &nbsp;&nbsp; Telepon 0735 450106 &nbsp;&nbsp; Faximili 0735 450106 &nbsp;&nbsp; Kode Pos .32382</div>
+            <div style="font-size: 9pt; color: #000;">Laman : www.sman1belitang.sch.id &nbsp;&nbsp;&nbsp; Pos &ndash; el : sman1belitang@gmail.com</div>
+          </div>
+          <img src="${logoSmansabelUrl}" alt="Logo SMA Negeri 1 Belitang" style="width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;" onerror="this.style.visibility='hidden'">
+        </div>
+        <div style="border-top: 1px solid #000; border-bottom: 3px solid #000; height: 2px; margin-top: 2px;"></div>
       </div>
     `;
   }
