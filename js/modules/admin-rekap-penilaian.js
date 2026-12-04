@@ -1761,6 +1761,7 @@
           <td style="padding: 5px; text-align: center; font-size: 11px; font-family: monospace;">${escapeHtml(st.nisn)}</td>
           <td style="padding: 5px; font-size: 11px; font-weight: bold;">${escapeHtml(st.name)}</td>
           <td style="padding: 5px; text-align: center; font-size: 11px;">${escapeHtml(st.className)}</td>
+          <td style="padding: 5px; text-align: center; font-size: 10px; font-weight: bold;">${st.category === 'FIELD_TRIP' ? 'Field Trip' : 'Non-Field Trip'}</td>
           <td style="padding: 5px; font-size: 10px;">${escapeHtml(st.mentorName)}</td>
           <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.finScore !== null ? st.finScore : '-'}</td>
           <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.culScore !== null ? st.culScore : '-'}</td>
@@ -1801,6 +1802,7 @@
                 <th rowspan="2" style="width: 85px;">NISN</th>
                 <th rowspan="2">Nama Peserta Didik</th>
                 <th rowspan="2" style="width: 55px;">Kelas</th>
+                <th rowspan="2" style="width: 75px;">Jalur</th>
                 <th rowspan="2" style="width: 140px;">Guru Fasilitator</th>
                 <th colspan="4">Skor Dimensi Pilar Kokurikuler</th>
                 <th rowspan="2" style="width: 60px;">Nilai Akhir</th>
