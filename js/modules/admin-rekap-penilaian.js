@@ -1822,7 +1822,7 @@
             <div class="ttd-box">
               <p style="margin: 0;">Belitang, ${printDateShort}<br>Kepala SMA Negeri 1 Belitang,</p>
               <div style="height: 76px; position: relative; margin: 4px 0;">
-                <img src="${ttdKepsekUrl}" alt="TTD Kepala Sekolah" style="height: 76px; width: auto; object-fit: contain; display: block; pointer-events: none;" onerror="this.style.display='none'">
+                <img src="${ttdKepsekUrl}" alt="TTD Kepala Sekolah" style="height: 76px; width: auto; object-fit: contain; position: absolute; left: -38px; top: 0; pointer-events: none;" onerror="this.style.display='none'">
               </div>
               <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
               <p style="margin: 2px 0 0 0;">Pembina</p>
