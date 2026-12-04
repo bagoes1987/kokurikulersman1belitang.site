@@ -1108,7 +1108,8 @@
 
     // Filter Kelas
     if (f.kelas !== 'ALL') {
-      list = list.filter(st => st.className === f.kelas);
+      const normK = String(f.kelas || '').replace(/^KELAS\s+/i, '').trim().toUpperCase();
+      list = list.filter(st => String(st.className || '').replace(/^KELAS\s+/i, '').trim().toUpperCase() === normK);
     }
 
     // Filter Jalur
@@ -1320,7 +1321,8 @@
 
     // Filter Kelas
     if (f.kelas !== 'ALL') {
-      list = list.filter(st => st.className === f.kelas);
+      const normK = String(f.kelas || '').replace(/^KELAS\s+/i, '').trim().toUpperCase();
+      list = list.filter(st => String(st.className || '').replace(/^KELAS\s+/i, '').trim().toUpperCase() === normK);
     }
 
     // Filter Jalur
@@ -1380,11 +1382,14 @@
     const elReady = document.getElementById('lblRaporReadyFiltered');
     const elPct = document.getElementById('lblRaporReadyPct');
     const elBtnCsv = document.getElementById('lblBtnExportRaporCsv');
+    const elBtnPrint = document.getElementById('lblBtnPrintRapor');
 
     if (elTot) elTot.textContent = `${totalFiltered} Siswa`;
     if (elReady) elReady.textContent = `${readyCount} Siswa (${countBelum} Menunggu)`;
     if (elPct) elPct.textContent = `${readyPct}%`;
-    if (elBtnCsv) elBtnCsv.textContent = f.kelas !== 'ALL' ? `Download Excel (Kelas ${f.kelas})` : 'Download Excel (Semua Kelas)';
+    const cleanKelasLabel = f.kelas !== 'ALL' ? ('Kelas ' + String(f.kelas).replace(/^KELAS\s+/i, '').trim()) : '';
+    if (elBtnCsv) elBtnCsv.textContent = f.kelas !== 'ALL' ? `Download Excel (${cleanKelasLabel})` : 'Download Excel (Semua Kelas)';
+    if (elBtnPrint) elBtnPrint.textContent = f.kelas !== 'ALL' ? `Cetak Rapor (${cleanKelasLabel})` : 'Cetak Rapor Per Kelas (A4)';
 
     const setBar = (id, count) => {
       const el = document.getElementById(id);
@@ -1681,20 +1686,36 @@
   };
 
   /**
-   * 7. CETAK RESMI LEMBAR REKAP RAPOR KOKURIKULER (A4 Landscape dengan Kop Sekolah)
+   * 7. CETAK RESMI LEMBAR REKAP RAPOR KOKURIKULER PER KELAS (A4 Landscape dengan Kop Sekolah & TTD Cap)
    */
   window.printRekapRaporKokurikuler = function() {
+    // Sinkronkan filter langsung dari DOM agar selalu akurat sesuai pilihan terakhir user
+    const selKelas = document.getElementById('selRekapRaporKelas');
+    const selFasil = document.getElementById('selRekapRaporFasil');
+    const selCat = document.getElementById('selRekapRaporCategory');
+    const selPred = document.getElementById('selRekapRaporPredikat');
+    const inpSearch = document.getElementById('inpRekapRaporSearch');
+
+    if (selKelas) state.filterRapor.kelas = selKelas.value;
+    if (selFasil) state.filterRapor.fasil = selFasil.value;
+    if (selCat) state.filterRapor.category = selCat.value;
+    if (selPred) state.filterRapor.predikat = selPred.value;
+    if (inpSearch) state.filterRapor.search = inpSearch.value;
+
     let list = [...state.enrichedStudents];
     const f = state.filterRapor;
 
-    if (f.kelas !== 'ALL') list = list.filter(st => st.className === f.kelas);
+    if (f.kelas !== 'ALL') {
+      const normK = String(f.kelas || '').replace(/^KELAS\s+/i, '').trim().toUpperCase();
+      list = list.filter(st => String(st.className || '').replace(/^KELAS\s+/i, '').trim().toUpperCase() === normK);
+    }
     if (f.category !== 'ALL') list = list.filter(st => st.category === f.category);
     if (f.fasil !== 'ALL') list = list.filter(st => st.mentorKey === f.fasil || st.mentorName === f.fasil);
     if (f.predikat !== 'ALL') {
       if (f.predikat === 'BELUM_ADA') list = list.filter(st => st.finalScore === null);
       else list = list.filter(st => st.finalPred === f.predikat);
     }
-    if (f.search.trim()) {
+    if (f.search && f.search.trim()) {
       const term = f.search.trim().toLowerCase();
       list = list.filter(st => st.nisn.includes(term) || st.name.toLowerCase().includes(term));
     }
@@ -1704,7 +1725,19 @@
       return;
     }
 
-    const titleFilter = f.kelas !== 'ALL' ? `Kelas ${f.kelas}` : 'Seluruh Siswa (Kelas X, XI, XII)';
+    const cleanKelasName = (raw) => 'Kelas ' + String(raw || '-').replace(/^KELAS\s+/i, '').trim();
+    const titleFilter = f.kelas !== 'ALL' ? cleanKelasName(f.kelas) : 'Per Kelas (Seluruh Kelas X, XI, XII)';
+
+    // Kelompokkan siswa per kelas agar cetak selalu rapi per kelas (1 kelas = halaman tersendiri)
+    const classGroupsMap = {};
+    list.forEach(st => {
+      const kKey = String(st.className || '-').replace(/^KELAS\s+/i, '').trim() || '-';
+      if (!classGroupsMap[kKey]) classGroupsMap[kKey] = [];
+      classGroupsMap[kKey].push(st);
+    });
+    const sortedClassKeys = Object.keys(classGroupsMap).sort((a, b) =>
+      String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' })
+    );
 
     // Buka jendela print baru dengan format A4 Landscape profesional
     const printWindow = window.open('', '_blank');
@@ -1713,35 +1746,106 @@
       return;
     }
 
-    const rowsHtml = list.map((st, i) => `
-      <tr style="border-bottom: 1px solid #cbd5e1;">
-        <td style="padding: 5px; text-align: center; font-size: 11px;">${i + 1}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-family: monospace;">${escapeHtml(st.nisn)}</td>
-        <td style="padding: 5px; font-size: 11px; font-weight: bold;">${escapeHtml(st.name)}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px;">${escapeHtml(st.className)}</td>
-        <td style="padding: 5px; font-size: 10px;">${escapeHtml(st.mentorName)}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.finScore !== null ? st.finScore : '-'}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.culScore !== null ? st.culScore : '-'}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.expScore !== null ? st.expScore : '-'}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.stemScore !== null ? st.stemScore : '-'}</td>
-        <td style="padding: 5px; text-align: center; font-size: 12px; font-weight: bold; color: #0875D1;">${st.finalScore !== null ? st.finalScore : '-'}</td>
-        <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${escapeHtml(st.finalPred || 'Belum Ada')}</td>
-      </tr>
-    `).join('');
-
     const logoSumselUrl = new URL('../aset/logo-sumsel.png', window.location.href).href;
     const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
     const ttdCapKepsekUrl = new URL('../aset/ttd-cap-kepsek.png', window.location.href).href;
+    const printDateFull = new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const printDateShort = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    const pagesHtml = sortedClassKeys.map((kKey, pageIdx) => {
+      const groupList = classGroupsMap[kKey].sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'id'));
+      const kelasTitle = 'Kelas ' + kKey;
+      const rowsHtml = groupList.map((st, i) => `
+        <tr style="border-bottom: 1px solid #cbd5e1;">
+          <td style="padding: 5px; text-align: center; font-size: 11px;">${i + 1}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-family: monospace;">${escapeHtml(st.nisn)}</td>
+          <td style="padding: 5px; font-size: 11px; font-weight: bold;">${escapeHtml(st.name)}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px;">${escapeHtml(st.className)}</td>
+          <td style="padding: 5px; font-size: 10px;">${escapeHtml(st.mentorName)}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.finScore !== null ? st.finScore : '-'}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.culScore !== null ? st.culScore : '-'}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.expScore !== null ? st.expScore : '-'}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${st.stemScore !== null ? st.stemScore : '-'}</td>
+          <td style="padding: 5px; text-align: center; font-size: 12px; font-weight: bold; color: #0875D1;">${st.finalScore !== null ? st.finalScore : '-'}</td>
+          <td style="padding: 5px; text-align: center; font-size: 11px; font-weight: bold;">${escapeHtml(st.finalPred || 'Belum Ada')}</td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="class-page ${pageIdx > 0 ? 'page-break' : ''}">
+          <div class="kop-wrapper">
+            <div class="kop-surat">
+              <img src="${logoSumselUrl}" class="kop-logo" alt="Logo Provinsi Sumatera Selatan" onerror="this.style.visibility='hidden'">
+              <div class="kop-text">
+                <div class="kop-l1">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
+                <div class="kop-l2">DINAS PENDIDIKAN</div>
+                <div class="kop-l3">SMA NEGERI 1 BELITANG</div>
+                <p>Jalan M.P. Bangsa Raja No.1001 Gumawang Kec.Belitang Kab. OKU Timur Sumatera Selatan</p>
+                <p>NPSN : 10603301 &nbsp;&nbsp; Telepon 0735 450106 &nbsp;&nbsp; Faximili 0735 450106 &nbsp;&nbsp; Kode Pos .32382</p>
+                <p>Laman : www.sman1belitang.sch.id &nbsp;&nbsp;&nbsp; Pos &ndash; el : sman1belitang@gmail.com</p>
+              </div>
+              <img src="${logoSmansabelUrl}" class="kop-logo" alt="Logo SMA Negeri 1 Belitang" onerror="this.style.visibility='hidden'">
+            </div>
+            <div class="kop-line"></div>
+          </div>
+
+          <div style="text-align: center; margin-bottom: 10px;">
+            <h3 style="margin: 0; font-size: 14px; text-transform: uppercase; font-weight: 900;">REKAPITULASI NILAI RAPOR KOKURIKULER FINCESTEM 2026</h3>
+            <p style="margin: 2px 0 0 0; font-size: 11px; color: #475569;">Target Evaluasi: <strong>${escapeHtml(kelasTitle)}</strong> (${groupList.length} Siswa) | Dicetak pada: ${printDateFull}</p>
+          </div>
+
+          <table class="table-rekap">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width: 30px;">No</th>
+                <th rowspan="2" style="width: 85px;">NISN</th>
+                <th rowspan="2">Nama Peserta Didik</th>
+                <th rowspan="2" style="width: 55px;">Kelas</th>
+                <th rowspan="2" style="width: 140px;">Guru Fasilitator</th>
+                <th colspan="4">Skor Dimensi Pilar Kokurikuler</th>
+                <th rowspan="2" style="width: 60px;">Nilai Akhir</th>
+                <th rowspan="2" style="width: 80px;">Predikat</th>
+              </tr>
+              <tr>
+                <th style="width: 45px;">Finansial</th>
+                <th style="width: 45px;">Budaya</th>
+                <th style="width: 45px;">Eksplorasi</th>
+                <th style="width: 45px;">STEM</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div class="ttd-container">
+            <div class="ttd-box">
+              <p style="margin: 0;">Belitang, ${printDateShort}<br>Kepala SMA Negeri 1 Belitang,</p>
+              <div style="height: 82px; position: relative; margin: 2px 0;">
+                <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 96px; width: auto; object-fit: contain; position: absolute; left: -72px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
+              </div>
+              <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
+              <p style="margin: 2px 0 0 0;">Pembina</p>
+              <p style="margin: 2px 0 0 0;">NIP. 198105052007011014</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
 
     const printContent = `
       <!DOCTYPE html>
       <html lang="id">
       <head>
         <meta charset="UTF-8">
-        <title>Rekapitulasi Nilai Rapor Kokurikuler 2026 - ${titleFilter}</title>
+        <title>Rekapitulasi Nilai Rapor Kokurikuler 2026 - ${escapeHtml(titleFilter)}</title>
         <style>
           @page { size: A4 landscape; margin: 12mm 15mm; }
           body { font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000; margin: 0; padding: 0; }
+          .no-print { position: sticky; top: 0; z-index: 99; background: #0f172a; color: #fff; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-bottom: 12px; }
+          .no-print button { background: #0875D1; color: #fff; border: none; padding: 7px 14px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 12px; }
+          .no-print button:hover { background: #0369a1; }
+          .page-break { page-break-before: always; break-before: page; }
           .kop-wrapper { margin-bottom: 12px; }
           .kop-surat { display: flex; align-items: center; justify-content: center; gap: 24px; padding-bottom: 6px; }
           .kop-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
@@ -1756,70 +1860,29 @@
           .table-rekap td { border: 1px solid #cbd5e1; }
           .ttd-container { margin-top: 25px; display: flex; justify-content: flex-end; padding-right: 30px; page-break-inside: avoid; }
           .ttd-box { width: 240px; text-align: left; font-size: 11px; }
+          @media print {
+            .no-print { display: none !important; }
+          }
         </style>
       </head>
       <body>
-        <div class="kop-wrapper">
-          <div class="kop-surat">
-            <img src="${logoSumselUrl}" class="kop-logo" alt="Logo Provinsi Sumatera Selatan" onerror="this.style.visibility='hidden'">
-            <div class="kop-text">
-              <div class="kop-l1">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
-              <div class="kop-l2">DINAS PENDIDIKAN</div>
-              <div class="kop-l3">SMA NEGERI 1 BELITANG</div>
-              <p>Jalan M.P. Bangsa Raja No.1001 Gumawang Kec.Belitang Kab. OKU Timur Sumatera Selatan</p>
-              <p>NPSN : 10603301 &nbsp;&nbsp; Telepon 0735 450106 &nbsp;&nbsp; Faximili 0735 450106 &nbsp;&nbsp; Kode Pos .32382</p>
-              <p>Laman : www.sman1belitang.sch.id &nbsp;&nbsp;&nbsp; Pos &ndash; el : sman1belitang@gmail.com</p>
-            </div>
-            <img src="${logoSmansabelUrl}" class="kop-logo" alt="Logo SMA Negeri 1 Belitang" onerror="this.style.visibility='hidden'">
-          </div>
-          <div class="kop-line"></div>
+        <div class="no-print">
+          <span>Pratinjau Cetak Rapor: <strong>${escapeHtml(titleFilter)}</strong> (${sortedClassKeys.length} Kelas &bull; ${list.length} Siswa)</span>
+          <button onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
         </div>
-
-        <div style="text-align: center; margin-bottom: 12px;">
-          <h3 style="margin: 0; font-size: 14px; text-transform: uppercase; font-weight: 900;">REKAPITULASI NILAI RAPOR KOKURIKULER FINCESTEM 2026</h3>
-          <p style="margin: 2px 0 0 0; font-size: 11px; color: #475569;">Target Evaluasi: <strong>${titleFilter}</strong> | Dicetak pada: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
-        </div>
-
-        <table class="table-rekap">
-          <thead>
-            <tr>
-              <th rowspan="2" style="width: 30px;">No</th>
-              <th rowspan="2" style="width: 85px;">NISN</th>
-              <th rowspan="2">Nama Peserta Didik</th>
-              <th rowspan="2" style="width: 55px;">Kelas</th>
-              <th rowspan="2" style="width: 140px;">Guru Fasilitator</th>
-              <th colspan="4">Skor Dimensi Pilar Kokurikuler</th>
-              <th rowspan="2" style="width: 60px;">Nilai Akhir</th>
-              <th rowspan="2" style="width: 80px;">Predikat</th>
-            </tr>
-            <tr>
-              <th style="width: 45px;">Finansial</th>
-              <th style="width: 45px;">Budaya</th>
-              <th style="width: 45px;">Eksplorasi</th>
-              <th style="width: 45px;">STEM</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${rowsHtml}
-          </tbody>
-        </table>
-
-        <div class="ttd-container">
-          <div class="ttd-box">
-            <p style="margin: 0;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMA Negeri 1 Belitang,</p>
-            <div style="height: 82px; position: relative; margin: 2px 0;">
-              <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 96px; width: auto; object-fit: contain; position: absolute; left: -72px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
-            </div>
-            <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
-            <p style="margin: 2px 0 0 0;">Pembina</p>
-            <p style="margin: 2px 0 0 0;">NIP. 198105052007011014</p>
-          </div>
-        </div>
-
+        ${pagesHtml}
         <script>
-          window.onload = function() {
-            window.print();
-          };
+          (function() {
+            var printed = false;
+            function doPrint() {
+              if (printed) return;
+              printed = true;
+              window.focus();
+              window.print();
+            }
+            window.addEventListener('load', function() { setTimeout(doPrint, 300); });
+            setTimeout(doPrint, 1200);
+          })();
         </script>
       </body>
       </html>
