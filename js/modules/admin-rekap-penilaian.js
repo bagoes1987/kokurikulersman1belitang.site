@@ -1754,8 +1754,8 @@
           .table-rekap { width: 100%; border-collapse: collapse; margin-top: 10px; }
           .table-rekap th { background-color: #f1f5f9; border: 1px solid #94a3b8; padding: 6px 4px; font-size: 11px; font-weight: bold; text-align: center; }
           .table-rekap td { border: 1px solid #cbd5e1; }
-          .ttd-container { margin-top: 25px; display: flex; justify-content: flex-end; page-break-inside: avoid; }
-          .ttd-box { width: 260px; text-align: left; font-size: 11px; }
+          .ttd-container { margin-top: 25px; display: flex; justify-content: flex-end; padding-right: 30px; page-break-inside: avoid; }
+          .ttd-box { width: 240px; text-align: left; font-size: 11px; }
         </style>
       </head>
       <body>
@@ -1808,7 +1808,7 @@
           <div class="ttd-box">
             <p style="margin: 0;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMA Negeri 1 Belitang,</p>
             <div style="height: 82px; position: relative; margin: 2px 0;">
-              <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 100px; width: auto; object-fit: contain; position: absolute; left: -24px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
+              <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 96px; width: auto; object-fit: contain; position: absolute; left: -72px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
             </div>
             <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
             <p style="margin: 2px 0 0 0;">Pembina</p>
