@@ -1731,6 +1731,7 @@
 
     const logoSumselUrl = new URL('../aset/logo-sumsel.png', window.location.href).href;
     const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
+    const ttdCapKepsekUrl = new URL('../aset/ttd-cap-kepsek.png', window.location.href).href;
 
     const printContent = `
       <!DOCTYPE html>
@@ -1805,8 +1806,11 @@
 
         <div class="ttd-container">
           <div class="ttd-box">
-            <p style="margin: 0 0 60px 0;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMA Negeri 1 Belitang,</p>
-            <p style="font-weight: bold; text-decoration: underline; margin: 0;">Heri Priyanto, S.Pd.</p>
+            <p style="margin: 0;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMA Negeri 1 Belitang,</p>
+            <div style="height: 82px; position: relative; margin: 2px 0;">
+              <img src="${ttdCapKepsekUrl}" alt="TTD dan Cap Kepala Sekolah" style="height: 100px; width: auto; object-fit: contain; position: absolute; left: -24px; top: -8px; pointer-events: none;" onerror="this.style.display='none'">
+            </div>
+            <p style="font-weight: bold; text-decoration: underline; margin: 0; position: relative; z-index: 1;">Heri Priyanto, S.Pd.</p>
             <p style="margin: 2px 0 0 0;">Pembina</p>
             <p style="margin: 2px 0 0 0;">NIP. 198105052007011014</p>
           </div>
