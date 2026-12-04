@@ -2339,9 +2339,9 @@
     const logoSmansabelUrl = new URL('../aset/logo-smansabel.png', window.location.href).href;
     return `
       <div style="margin-bottom: 12px; font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000;">
-        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 6px;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 20px; padding-bottom: 6px;">
           <img src="${logoSumselUrl}" alt="Logo Provinsi Sumatera Selatan" style="width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;" onerror="this.style.visibility='hidden'">
-          <div style="flex: 1; text-align: center; line-height: 1.25;">
+          <div style="flex: 0 1 auto; text-align: center; line-height: 1.25;">
             <div style="font-size: 13pt; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px;">PEMERINTAH PROVINSI SUMATERA SELATAN</div>
             <div style="font-size: 13pt; font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px;">DINAS PENDIDIKAN</div>
             <div style="font-size: 16pt; font-weight: 900; text-transform: uppercase; margin: 2px 0 3px 0; letter-spacing: 0.5px;">SMA NEGERI 1 BELITANG</div>

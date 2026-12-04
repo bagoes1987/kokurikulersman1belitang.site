@@ -368,9 +368,9 @@
           @page { size: A4 portrait; margin: 12mm 15mm; }
           body { font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000; margin: 0; padding: 0; }
           .kop-wrapper { margin-bottom: 12px; }
-          .kop-surat { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 6px; }
+          .kop-surat { display: flex; align-items: center; justify-content: center; gap: 18px; padding-bottom: 6px; }
           .kop-logo { width: 62px; height: 62px; object-fit: contain; flex-shrink: 0; }
-          .kop-text { flex: 1; text-align: center; line-height: 1.25; }
+          .kop-text { flex: 0 1 auto; text-align: center; line-height: 1.25; }
           .kop-text .kop-l1 { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.3px; }
           .kop-text .kop-l2 { margin: 1px 0 0 0; font-size: 13px; font-weight: 500; letter-spacing: 0.3px; }
           .kop-text .kop-l3 { margin: 2px 0 3px 0; font-size: 16px; font-weight: 900; letter-spacing: 0.5px; }

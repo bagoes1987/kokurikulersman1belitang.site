@@ -1742,9 +1742,9 @@
           @page { size: A4 landscape; margin: 12mm 15mm; }
           body { font-family: Arial, 'Segoe UI', Tahoma, sans-serif; color: #000; margin: 0; padding: 0; }
           .kop-wrapper { margin-bottom: 12px; }
-          .kop-surat { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 6px; }
+          .kop-surat { display: flex; align-items: center; justify-content: center; gap: 24px; padding-bottom: 6px; }
           .kop-logo { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
-          .kop-text { flex: 1; text-align: center; line-height: 1.25; }
+          .kop-text { flex: 0 1 auto; text-align: center; line-height: 1.25; }
           .kop-text .kop-l1 { margin: 0; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; }
           .kop-text .kop-l2 { margin: 1px 0 0 0; font-size: 14px; font-weight: 500; letter-spacing: 0.4px; }
           .kop-text .kop-l3 { margin: 2px 0 3px 0; font-size: 18px; font-weight: 900; letter-spacing: 0.6px; }
@@ -1753,8 +1753,8 @@
           .table-rekap { width: 100%; border-collapse: collapse; margin-top: 10px; }
           .table-rekap th { background-color: #f1f5f9; border: 1px solid #94a3b8; padding: 6px 4px; font-size: 11px; font-weight: bold; text-align: center; }
           .table-rekap td { border: 1px solid #cbd5e1; }
-          .ttd-container { margin-top: 25px; display: flex; justify-content: space-between; page-break-inside: avoid; }
-          .ttd-box { width: 260px; text-align: center; font-size: 11px; }
+          .ttd-container { margin-top: 25px; display: flex; justify-content: flex-end; page-break-inside: avoid; }
+          .ttd-box { width: 260px; text-align: left; font-size: 11px; }
         </style>
       </head>
       <body>
@@ -1805,14 +1805,10 @@
 
         <div class="ttd-container">
           <div class="ttd-box">
-            <p style="margin-bottom: 60px;">Koordinator Program Kokurikuler,</p>
-            <p style="font-weight: bold; text-decoration: underline; margin: 0;">TIM KOORDINATOR FINCESTEM</p>
-            <p style="margin: 0;">SMAN 1 Belitang</p>
-          </div>
-          <div class="ttd-box">
-            <p style="margin-bottom: 60px;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMAN 1 Belitang,</p>
-            <p style="font-weight: bold; text-decoration: underline; margin: 0;">H. PRIOYONO, S.Pd., M.M.</p>
-            <p style="margin: 0;">NIP. 19710608 199702 1 002</p>
+            <p style="margin: 0 0 60px 0;">Belitang, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}<br>Kepala SMA Negeri 1 Belitang,</p>
+            <p style="font-weight: bold; text-decoration: underline; margin: 0;">Heri Priyanto, S.Pd.</p>
+            <p style="margin: 2px 0 0 0;">Pembina</p>
+            <p style="margin: 2px 0 0 0;">NIP. 198105052007011014</p>
           </div>
         </div>
 
